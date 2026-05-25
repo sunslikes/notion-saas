@@ -1,0 +1,252 @@
+<mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" background="#ffffff" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- Title -->
+    <mxCell id="title" value="时序图 2: 文档实时协作 (WebSocket + CRDT)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="350" y="20" width="700" height="40" as="geometry"/>
+    </mxCell>
+
+    <!-- Participants -->
+    <mxCell id="p_client_a" value="Client A 用户1 浏览器" style="shape=umlActor;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="80" width="40" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_client_b" value="Client B 用户2 浏览器" style="shape=umlActor;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="160" y="80" width="40" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_gateway" value="Collab Gateway (Go WebSocket)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="260" y="80" width="130" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_doc" value="Document Service 文档服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="440" y="80" width="130" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_kafka" value="Kafka 消息队列" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="620" y="80" width="100" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_redis" value="Redis Pub/Sub 实时状态" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="770" y="80" width="100" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_db" value="PostgreSQL 文档存储" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="920" y="80" width="100" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_presence" value="Presence Service 在线状态" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1070" y="80" width="120" height="55" as="geometry"/>
+    </mxCell>
+
+    <!-- Lifelines -->
+    <mxCell id="ll_client_a" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="80" y="145" as="sourcePoint"/>
+        <mxPoint x="80" y="800" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ll_client_b" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="180" y="145" as="sourcePoint"/>
+        <mxPoint x="180" y="800" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ll_gateway" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="325" y="145" as="sourcePoint"/>
+        <mxPoint x="325" y="800" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ll_doc" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="505" y="145" as="sourcePoint"/>
+        <mxPoint x="505" y="800" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ll_kafka" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="670" y="160" as="sourcePoint"/>
+        <mxPoint x="670" y="800" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ll_redis" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="820" y="160" as="sourcePoint"/>
+        <mxPoint x="820" y="800" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ll_db" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="970" y="160" as="sourcePoint"/>
+        <mxPoint x="970" y="800" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ll_presence" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1130" y="145" as="sourcePoint"/>
+        <mxPoint x="1130" y="800" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Phase Labels -->
+    <mxCell id="phase1" value="阶段1: WebSocket 连接建立" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="155" width="200" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 1: Client A connects -->
+    <mxCell id="msg1" value="1. WS Connect /document/{id} 建立 WebSocket 连接" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="ll_client_a" target="p_gateway">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 2: Gateway -> Redis: Subscribe to document -->
+    <mxCell id="msg2" value="2. SUBSCRIBE doc:{id} 订阅文档频道" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#b85450;dashed=1;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_gateway" target="ll_redis">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 3: Gateway -> Document Service: Get initial state -->
+    <mxCell id="msg3" value="3. GET /document/{id} 获取初始文档状态" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82b366;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_gateway" target="p_doc">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 4: Document Service -> DB -->
+    <mxCell id="msg4" value="4. SELECT document 获取文档内容" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#b85450;dashed=1;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_doc" target="ll_db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 5: Gateway -> Client A: Send initial state -->
+    <mxCell id="msg5" value="5. {type: SYNC, state: [...]}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;endArrow=block;dashed=1;entryX=1;entryY=0;exitX=0;exitY=0;" edge="1" parent="1" source="p_gateway" target="ll_client_a">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 6: Client A joins - update presence -->
+    <mxCell id="msg6" value="6. Presence: join 用户A加入" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6c8ebf;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="ll_client_a" target="p_presence">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 7: Presence -> Redis: Store presence -->
+    <mxCell id="msg7" value="7. ZADD presence:{doc} 更新在线用户" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#b85450;dashed=1;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_presence" target="ll_redis">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 8: Gateway broadcasts user joined -->
+    <mxCell id="msg8" value="8. {type: PRESENCE, user: A, status: online}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;endArrow=block;dashed=1;entryX=1;entryY=0;exitX=0;exitY=0;" edge="1" parent="1" source="p_gateway" target="ll_client_a">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- CRDT Sync Phase -->
+    <mxCell id="phase2" value="阶段2: CRDT 同步与协作编辑" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="380" width="220" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 9: Client A edits -->
+    <mxCell id="msg9" value="9. 用户A编辑文档 输入内容" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="40" y="410" width="80" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 10: Client A -> Gateway: Send CRDT operation -->
+    <mxCell id="msg10" value="10. WS: {type: OP op: insert(pos, text) clientId: A, seq: 101}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="ll_client_a" target="p_gateway">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 11: Gateway applies CRDT -->
+    <mxCell id="msg11" value="11. Apply CRDT Op 应用 CRDT 操作" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="280" y="450" width="100" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 12: Gateway -> Redis: Publish operation -->
+    <mxCell id="msg12" value="12. PUBLISH doc:{id} 发布操作到频道" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#b85450;dashed=1;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_gateway" target="ll_redis">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 13: Redis broadcasts to all subscribers -->
+    <mxCell id="msg13" value="13. Redis Pub/Sub 广播" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="720" y="480" width="120" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 14: Gateway -> Client B: Forward CRDT op -->
+    <mxCell id="msg14" value="14. WS: {type: OP op: insert, seq: 101}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;endArrow=block;dashed=1;entryX=1;entryY=0;exitX=0;exitY=0;" edge="1" parent="1" source="p_gateway" target="ll_client_b">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 15: Client B merges CRDT -->
+    <mxCell id="msg15" value="15. Merge CRDT 客户端合并操作" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="60" y="530" width="100" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 16: Client B also sends their operation -->
+    <mxCell id="msg16" value="16. WS: {type: OP op: insert(pos, text) seq: 201}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="ll_client_b" target="p_gateway">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 17: Gateway -> Client A: Broadcast B's op -->
+    <mxCell id="msg17" value="17. WS: {type: OP seq: 201}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;endArrow=block;dashed=1;entryX=1;entryY=0;exitX=0;exitY=0;" edge="1" parent="1" source="p_gateway" target="ll_client_a">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 18: Gateway -> Kafka: Publish for persistence -->
+    <mxCell id="msg18" value="18. Kafka: document.changed 发布变更事件" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;dashed=1;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_gateway" target="p_kafka">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Persistence Phase -->
+    <mxCell id="phase3" value="阶段3: 版本保存与状态同步" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="610" width="220" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 19: Kafka -> Document Service: Process event -->
+    <mxCell id="msg19" value="19. 消费 document.changed 处理变更事件" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_kafka" target="p_doc">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 20: Document Service -> DB: Save version -->
+    <mxCell id="msg20" value="20. UPSERT document_version 保存文档快照" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#b85450;dashed=1;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_doc" target="ll_db">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 21: Client A leaves -->
+    <mxCell id="msg21" value="21. WS Close / Presence leave" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="ll_client_a" target="p_gateway">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 22: Gateway broadcasts user left -->
+    <mxCell id="msg22" value="22. {type: PRESENCE user: A, status: offline}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;endArrow=block;dashed=1;entryX=1;entryY=0;exitX=0;exitY=0;" edge="1" parent="1" source="p_gateway" target="ll_client_b">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 23: Update presence in Redis -->
+    <mxCell id="msg23" value="23. ZREM presence:{doc} 移除用户A" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#b85450;dashed=1;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_gateway" target="ll_redis">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Step 24: Gateway -> Redis: Unsubscribe -->
+    <mxCell id="msg24" value="24. UNSUBSCRIBE doc:{id} 取消订阅" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#b85450;dashed=1;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0;" edge="1" parent="1" source="p_gateway" target="ll_redis">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Legend -->
+    <mxCell id="legend" value="图例" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="1180" y="200" width="60" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg_ws" value="WebSocket (双向)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;endArrow=block;dashed=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1180" y="240" as="sourcePoint"/>
+        <mxPoint x="1280" y="240" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg_grpc" value="Redis Pub/Sub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450;endArrow=block;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1180" y="280" as="sourcePoint"/>
+        <mxPoint x="1280" y="280" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg_kafka" value="Kafka Event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;endArrow=block;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1180" y="320" as="sourcePoint"/>
+        <mxPoint x="1280" y="320" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg_db" value="Database" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450;endArrow=block;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1180" y="360" as="sourcePoint"/>
+        <mxPoint x="1280" y="360" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+
+  </root>
+</mxGraphModel>

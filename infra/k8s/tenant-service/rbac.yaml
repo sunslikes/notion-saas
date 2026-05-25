@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tenant-service
+  namespace: notion-saas
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tenant-service-pdb
+  namespace: notion-saas
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: tenant-service

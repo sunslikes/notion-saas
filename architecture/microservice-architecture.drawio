@@ -1,0 +1,319 @@
+<mxGraphModel dx="1554" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1400" background="#ffffff" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- Title -->
+    <mxCell id="title" value="类 Notion 多租户 SaaS 平台 - 微服务架构图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+      <mxGeometry x="600" y="20" width="800" height="40" as="geometry"/>
+    </mxCell>
+
+    <!-- Client Layer -->
+    <mxCell id="layer_client" value="客户端层" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="300" y="70" width="1400" height="80" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="client_web" value="Web Browser" style="shape=umlActor;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="layer_client">
+      <mxGeometry x="180" y="25" width="40" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="client_mobile" value="Mobile App" style="shape=umlActor;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="layer_client">
+      <mxGeometry x="380" y="25" width="40" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="client_api" value="API Client" style="shape=umlActor;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="layer_client">
+      <mxGeometry x="580" y="25" width="40" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="client_ws" value="WebSocket (Collab)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="layer_client">
+      <mxGeometry x="850" y="20" width="80" height="45" as="geometry"/>
+    </mxCell>
+
+    <!-- CDN/WAF Layer -->
+    <mxCell id="layer_cdn" value="CDN / WAF / Load Balancer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="300" y="160" width="1400" height="70" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="cdn" value="CloudFlare / AWS CloudFront" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="layer_cdn">
+      <mxGeometry x="100" y="15" width="200" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="waf" value="WAF (ModSecurity)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="layer_cdn">
+      <mxGeometry x="350" y="15" width="150" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="lb" value="L4/L7 Load Balancer (Nginx/HAProxy)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="layer_cdn">
+      <mxGeometry x="550" y="15" width="200" height="40" as="geometry"/>
+    </mxCell>
+
+    <!-- API Gateway Layer -->
+    <mxCell id="layer_gateway" value="API Gateway 层 (Kong / APISIX)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="300" y="240" width="1400" height="80" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="gw_main" value="路由 + 限流 + 认证 + 租户识别" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="layer_gateway">
+      <mxGeometry x="100" y="15" width="180" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="gw_plugins" value="Plugins: OAuth2/JWT CORS/Rate Limit Logging/Metrics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="layer_gateway">
+      <mxGeometry x="330" y="15" width="200" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Service Layer Labels -->
+    <mxCell id="lbl_service" value="微服务层" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="30" y="340" width="100" height="40" as="geometry"/>
+    </mxCell>
+
+    <!-- Service Group 1: Core Business (Green) -->
+    <mxCell id="svc_core" value="核心业务服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;verticalAlign=top;align=center;spacingTop=6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="300" y="330" width="350" height="380" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="svc_doc" value="Document Service 文档 CRUD / 版本管理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="svc_core">
+      <mxGeometry x="25" y="40" width="300" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="svc_task" value="Task Service 任务 CRUD / 看板 / 甘特图" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="svc_core">
+      <mxGeometry x="25" y="115" width="300" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="svc_collab" value="Collab Gateway (Go) WebSocket / CRDT 同步" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="svc_core">
+      <mxGeometry x="25" y="190" width="300" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="svc_dbview" value="Database View Service 自定义字段 / 公式引擎" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="svc_core">
+      <mxGeometry x="25" y="265" width="300" height="60" as="geometry"/>
+    </mxCell>
+
+    <!-- Service Group 2: User & Security (Blue) -->
+    <mxCell id="svc_user" value="用户与安全服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;verticalAlign=top;align=center;spacingTop=6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="670" y="330" width="300" height="380" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="svc_auth" value="Auth Service 注册登录 / RBAC / SSO / MFA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="svc_user">
+      <mxGeometry x="25" y="50" width="250" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="svc_tenant" value="Tenant Service 租户 CRUD / 配额 / 计费" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="svc_user">
+      <mxGeometry x="25" y="130" width="250" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="svc_audit" value="Audit Service 操作日志 / 数据变更追踪" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="svc_user">
+      <mxGeometry x="25" y="210" width="250" height="60" as="geometry"/>
+    </mxCell>
+
+    <!-- Service Group 3: Data & Storage (Orange) -->
+    <mxCell id="svc_data" value="数据与存储服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;verticalAlign=top;align=center;spacingTop=6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="990" y="330" width="300" height="380" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="svc_search" value="Search Service 全文索引 / 跨租户搜索隔离" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="svc_data">
+      <mxGeometry x="25" y="50" width="250" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="svc_file" value="File Service (Go) 文件上传 / 图片处理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="svc_data">
+      <mxGeometry x="25" y="130" width="250" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="svc_notify" value="Notification Service 站内消息 / 邮件 / Webhook" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="svc_data">
+      <mxGeometry x="25" y="210" width="250" height="60" as="geometry"/>
+    </mxCell>
+
+    <!-- Middleware Layer -->
+    <mxCell id="lbl_middleware" value="中间件" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="1310" y="340" width="80" height="30" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="mw_kafka" value="Kafka 消息队列" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1330" y="340" width="100" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="mw_consul" value="Consul 服务发现" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1330" y="440" width="100" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="mw_otel" value="OTel 链路追踪" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1330" y="540" width="100" height="80" as="geometry"/>
+    </mxCell>
+
+    <!-- Data Layer -->
+    <mxCell id="layer_data" value="数据层" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;fontSize=14;fontStyle=1;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+      <mxGeometry x="300" y="730" width="1130" height="180" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="db_pg" value="PostgreSQL RLS 多租户隔离" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#b85450;fontSize=11;" vertex="1" parent="layer_data">
+      <mxGeometry x="80" y="50" width="130" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="db_redis" value="Redis 缓存 / Session" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#b85450;fontSize=11;" vertex="1" parent="layer_data">
+      <mxGeometry x="280" y="50" width="130" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="db_es" value="Elasticsearch 全文搜索" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#b85450;fontSize=11;" vertex="1" parent="layer_data">
+      <mxGeometry x="480" y="50" width="130" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="db_minio" value="MinIO / S3 对象存储" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#b85450;fontSize=11;" vertex="1" parent="layer_data">
+      <mxGeometry x="680" y="50" width="130" height="100" as="geometry"/>
+    </mxCell>
+
+    <!-- Storage Layer Label -->
+    <mxCell id="lbl_storage" value="存储层" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="30" y="770" width="80" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- External Services -->
+    <mxCell id="layer_ext" value="外部服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;fontSize=14;fontStyle=1;dashed=1;dashPattern=4 4;" vertex="1" parent="1">
+      <mxGeometry x="1450" y="730" width="250" height="180" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="ext_email" value="SMTP / SendGrid" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="layer_ext">
+      <mxGeometry x="30" y="50" width="90" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext_sms" value="SMS Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="layer_ext">
+      <mxGeometry x="130" y="50" width="90" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext_payment" value="Payment Stripe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="layer_ext">
+      <mxGeometry x="30" y="115" width="90" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="ext_oauth" value="OAuth2 Google/GitHub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="layer_ext">
+      <mxGeometry x="130" y="115" width="90" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Connections: Client to CDN -->
+    <mxCell id="conn_client_cdn" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;endArrow=block;entryX=0.5;entryY=0;exitX=0.5;exitY=1;" parent="1" source="layer_client" target="layer_cdn" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Connections: CDN to Gateway -->
+    <mxCell id="conn_cdn_gw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656;entryX=0.5;entryY=0;exitX=0.5;exitY=1;" parent="1" source="layer_cdn" target="layer_gateway" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Connections: Gateway to Services -->
+    <mxCell id="conn_gw_core" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82b366;dashed=0;entryX=0.5;entryY=0;exitX=0.25;exitY=1;" parent="1" source="layer_gateway" target="svc_core" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_gw_user" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6c8ebf;entryX=0.5;entryY=0;exitX=0.5;exitY=1;" parent="1" source="layer_gateway" target="svc_user" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_gw_data" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656;entryX=0.5;entryY=0;exitX=0.75;exitY=1;" parent="1" source="layer_gateway" target="svc_data" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Connections: WebSocket for Collab -->
+    <mxCell id="conn_ws_collab" value="WebSocket" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656;dashed=1;entryX=0.5;entryY=0;exitX=0.5;exitY=1;" parent="1" source="client_ws" target="svc_collab" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Connections: Services to Data Layer -->
+    <mxCell id="conn_doc_pg" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#b85450;dashed=1;entryX=0.5;entryY=0;exitX=0.2;exitY=1;" parent="1" source="svc_doc" target="db_pg" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_tenant_pg" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#b85450;dashed=1;entryX=0.5;entryY=0;exitX=0.5;exitY=1;" parent="1" source="svc_tenant" target="db_pg" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_auth_redis" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#b85450;dashed=1;entryX=0.5;entryY=0;exitX=0.8;exitY=1;" parent="1" source="svc_auth" target="db_redis" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_search_es" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#b85450;dashed=1;entryX=0.5;entryY=0;exitX=0.5;exitY=1;" parent="1" source="svc_search" target="db_es" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_file_minio" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#b85450;dashed=1;entryX=0.5;entryY=0;exitX=0.5;exitY=1;" parent="1" source="svc_file" target="db_minio" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Connections: Kafka -->
+    <mxCell id="conn_kafka" value="Kafka Event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#666666;dashed=1;curved=1;entryX=0;entryY=0.5;exitX=1;exitY=0.3;" parent="1" source="svc_core" target="mw_kafka" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_kafka2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#666666;dashed=1;curved=1;entryX=0;entryY=0.5;exitX=1;exitY=0.7;" parent="1" source="svc_data" target="mw_kafka" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Connections: Consul -->
+    <mxCell id="conn_consul1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;curved=1;entryX=0;entryY=0.5;exitX=1;exitY=0.3;" parent="1" source="svc_user" target="mw_consul" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_consul2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;curved=1;entryX=0;entryY=0.5;exitX=1;exitY=0.7;" parent="1" source="svc_data" target="mw_consul" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Connections: OTel -->
+    <mxCell id="conn_otel" value="OTel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;curved=1;entryX=1;entryY=0.5;exitX=0.5;exitY=1;" parent="1" source="layer_data" target="mw_otel" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Inter-service Communication -->
+    <mxCell id="conn_inter1" value="gRPC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#82b366;dashed=1;curved=1;entryX=1;entryY=0.3;exitX=0;exitY=0.3;" parent="1" source="svc_tenant" target="svc_auth" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_inter2" value="Kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#82b366;dashed=1;curved=1;entryX=0;entryY=0.7;exitX=1;exitY=0.7;" parent="1" source="svc_task" target="svc_search" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_inter3" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#82b366;dashed=1;curved=1;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" parent="1" source="svc_task" target="svc_dbview" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- External connections -->
+    <mxCell id="conn_notify_email" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;entryX=1;entryY=0.3;exitX=0;exitY=0.3;" parent="1" source="svc_notify" target="ext_email" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="conn_auth_oauth" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#666666;dashed=1;entryX=1;entryY=0.7;exitX=0;exitY=0.7;" parent="1" source="svc_auth" target="ext_oauth" edge="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Legend -->
+    <mxCell id="legend_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cccccc;strokeWidth=1;" vertex="1" parent="1">
+      <mxGeometry x="300" y="920" width="450" height="140" as="geometry"/>
+    </mxCell>
+    <mxCell id="legend_title" value="图例" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="315" y="930" width="60" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg_rest" value="REST API (同步)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6c8ebf;endArrow=block;dashed=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="320" y="970" as="sourcePoint"/>
+        <mxPoint x="420" y="970" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg_grpc" value="gRPC (同步)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82b366;endArrow=block;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="520" y="970" as="sourcePoint"/>
+        <mxPoint x="620" y="970" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg_kafka" value="Kafka (异步)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;endArrow=block;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="320" y="1010" as="sourcePoint"/>
+        <mxPoint x="420" y="1010" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg_ws" value="WebSocket" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656;endArrow=block;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="520" y="1010" as="sourcePoint"/>
+        <mxPoint x="620" y="1010" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg_db" value="数据库访问" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450;endArrow=block;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="320" y="1050" as="sourcePoint"/>
+        <mxPoint x="420" y="1050" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Group Labels -->
+    <mxCell id="lbl_color1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="315" y="930" width="20" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_color1_text" value="核心业务服务" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="340" y="930" width="80" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_color2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="430" y="930" width="20" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_color2_text" value="用户与安全" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="455" y="930" width="70" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_color3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="530" y="930" width="20" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_color3_text" value="数据与存储" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="555" y="930" width="70" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_color4" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="630" y="930" width="20" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_color4_text" value="数据层" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="655" y="930" width="60" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_color5" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="710" y="930" width="20" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="lbl_color5_text" value="外部服务" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="735" y="930" width="60" height="20" as="geometry"/>
+    </mxCell>
+
+  </root>
+</mxGraphModel>
